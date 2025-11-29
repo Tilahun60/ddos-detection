@@ -1,0 +1,69 @@
+DATASET COMPARISON RESULTS
+==========================
+
+THESIS REQUIREMENTS:
+- 104,345 rows
+- 23 features (22 feature columns + 1 target column = 23 total columns)
+- Binary classification (benign=0, malign=1)
+- Contains TCP, UDP, and ICMP flood attacks
+
+===========================================
+DATASET 1: dataset_sdn.csv
+===========================================
+✓ Shape: (104,345, 23) - PERFECT MATCH!
+✓ 23 columns total (22 features + 1 label)
+✓ Has 'label' column with binary values (0, 1)
+✓ Label distribution: 0=63,561, 1=40,784
+⚠ Has 1,012 missing values (will be handled in preprocessing)
+
+Features:
+1. dt
+2. switch
+3. src
+4. dst
+5. pktcount
+6. bytecount
+7. dur
+8. dur_nsec
+9. tot_dur
+10. flows
+11. packetins
+12. pktperflow
+13. byteperflow
+14. pktrate
+15. Pairflow
+16. Protocol
+17. port_no
+18. tx_bytes
+19. rx_bytes
+20. tx_kbps
+21. rx_kbps
+22. tot_kbps
+23. label (target)
+
+VERDICT: ✓ CORRECT DATASET - MATCHES THESIS EXACTLY
+
+===========================================
+DATASET 2: dataset_new/SDN_DDOS_dataset.csv
+===========================================
+✗ Shape: (82,289, 16) - DOES NOT MATCH
+✗ Only 16 columns (15 features + 1 label)
+✗ Missing ~22,000 rows
+✗ Only 15 features instead of 22
+✓ Has 'label' column with binary values (0, 1)
+✓ No missing values
+
+VERDICT: ✗ INCORRECT DATASET - DOES NOT MATCH THESIS
+
+===========================================
+RECOMMENDATION
+===========================================
+USE: dataset_sdn.csv
+
+This is the correct dataset that matches the thesis requirements exactly:
+- 104,345 rows ✓
+- 23 columns (22 features + 1 label) ✓
+- Binary classification ✓
+
+The missing values (1,012) will be automatically handled by the preprocessing pipeline.
+
